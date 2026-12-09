@@ -25,7 +25,7 @@ export type Project = {
 };
 
 const phone = (n: string, alt: string, caption: string): Shot => ({
-  src: `/work/pushpull/${n}.webp`,
+  src: `/work/pushpull/v1-10/${n}.webp`,
   alt,
   caption,
   width: 720,
@@ -157,8 +157,8 @@ export const projects: Project[] = [
     shotNote: "Screens captured in the simulator from a seeded demo account.",
     shots: [
       phone("01-up-next", "Up Next screen suggesting Push Day with a smart exercise swap.", "Up Next picks the workout and offers a smarter swap."),
-      phone("02-progression", "Ready to Progress sheet suggesting a move from 185 to 190 lb on bench press.", "Progression suggestions, only when the evidence is strong."),
-      phone("03-log-set", "Live workout screen logging sets with a rest timer running.", "Live logging with rest timers and reps in reserve."),
+      phone("02-progression", "Live workout with a Next target card suggesting a move from 185 to 190 lb on bench press.", "Progression suggestions, only when the evidence is strong."),
+      phone("03-log-set", "Live workout screen with the first set logged and a rest timer counting down to the next set.", "Live logging, with a rest timer that shows the next set."),
       phone("04-recovery", "Muscle readiness body map with recovering muscle groups highlighted.", "Muscle readiness, front and back."),
       phone("05-trends", "Trends screen showing 743k strength volume and a weekly volume bar chart.", "Volume and training time over twelve weeks."),
       phone("06-history", "History calendar with completed workouts and a nine-week streak.", "History, streaks and the weekly goal."),
