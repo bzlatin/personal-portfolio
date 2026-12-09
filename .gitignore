@@ -40,3 +40,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# iCloud: keep build output and deps out of Desktop sync
+*.nosync
+/node_modules
+/.next
+
+# impeccable working files
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/decision-payload.json
+.claude/

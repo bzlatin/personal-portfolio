@@ -1,20 +1,26 @@
 # Product
 
 ## Platform
-Web: existing Next.js 16 App Router / React 19 portfolio.
+Web. Next.js 16 App Router, React 19, plain CSS. Deployed on Vercel at bzlatin.dev.
 
 ## Purpose and audience
-Benjamin (Ben) Zlatin's personal software engineering portfolio. Recruiters and engineering managers need to understand his current role, work, technical experience, and how to contact him. The user's explicit brief authorizes a comprehensive visual redesign and internal direction selection.
+Ben Zlatin's personal portfolio. Recruiters, engineering managers and founders should leave knowing three things: he is an Associate Software Engineer at Innovative Defense Technologies, he founded and built Tended and Push / Pull end to end, and how to reach him.
 
-## Verified content
-- Current Software Engineer at Innovative Defense Technologies (IDT), August 2026–present (user supplied).
-- Existing five projects, case study claims, four prior experience entries, skills, University of Delaware CS class of 2026 reference, headshot, and external links are source material to preserve.
-- No additional IDT responsibilities are available. No resume document or URL exists in the repository.
-- Senior design end date and degree completion are unconfirmed; do not invent either.
-- StudyGuider was a side project Ben built to help with exams and studying while at school (user supplied). Remove the former in-progress status and present it as a personal study tool.
+## Surfaces
+- `/` (mode: Experience). One long page: digit-portrait hero, statement, measured results, Tended story, Push / Pull story, experience, earlier work, about, contact.
+- `/projects/[slug]` (mode: Read). Case studies for tended, pushpull, ud-cis-bot, studyguider, starterhelpi, foodhunt.
+
+## Verified content (source: résumé dated 12/2026 and the live products)
+- IDT, Associate Software Engineer, Aug 2026 to present. IBM extern Aug 2025 to May 2026. SciTec intern. EmberQA (formerly RingFlare) intern.
+- Tended, founder, Oct 2026 to present. First live migration: mobile LCP 9.7 s to 1.2 s, Lighthouse 98 to 100, 165 of 165 URLs preserved.
+- Push / Pull, founder, Nov 2025 to present. iOS only. 1,770+ accounts, 3,480+ workouts logged.
+- B.S. Computer Science, University of Delaware, 2022 to 2026. Azure AI-900.
 
 ## Constraints
-Preserve all five project routes, meaningful content, and external links. Keep existing framework. Respect keyboard navigation and reduced motion. Avoid new runtime dependencies, fabricated product screenshots, proprietary details, and unsupported accomplishments.
+- Never state Tended client counts or name a client. Never publish the résumé PDF (it carries a phone number). Keep IDT program names and anything about classification off the site.
+- No invented metrics, testimonials or capabilities. Dashboard screens show seeded demo data and say so.
+- No runtime dependencies beyond Next and React. No generated imagery without approval.
+- WCAG 2.2 AA, keyboard complete, reduced motion respected, readable without JavaScript.
 
 ## Voice
-Keep original headlines. Write plainly and personally, with concise factual descriptions. Remove marketing slogans and unnecessary explanatory text from the interface.
+First person, plain, specific. Numbers over adjectives. No slogans.

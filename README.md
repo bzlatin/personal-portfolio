@@ -1,44 +1,46 @@
-# Ben Zlatin — personal portfolio
+# bzlatin.dev
 
-A Next.js 16 / React 19 portfolio with an editorial visual system, interactive SVG linework, and five engineering case studies.
+Personal portfolio of Ben Zlatin. Next.js 16 (App Router), React 19, TypeScript, plain CSS. No UI or animation libraries.
 
-## Development
+## Run
 
-```sh
-npm ci
+```bash
+npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Production: `npm run build`, then `npm start`.
-
-## Content and design
-
-- `src/app/page.tsx`: homepage composition and current IDT role.
-- `src/data/home.ts`: preserved experience and skill content.
-- `src/data/projects.ts`: all five original project stories, technologies, outcomes, and links.
-- `src/components/project-detail.tsx`: shared case-study layout; original routes remain intact.
-- `src/components/signal-field.tsx`: keyboard-accessible Flow / Orbit / Wave study.
-- `src/app/globals.css`: responsive design tokens and styles.
-- `DESIGN.md`: visual direction, reusable patterns, motion, and content constraints.
-- `PRODUCT.md`: verified content and outstanding factual gaps.
-
-The current role is Software Engineer at Innovative Defense Technologies, starting August 2026. No responsibilities have been inferred. A résumé asset is not present; “Request résumé” opens an email draft. Project graphics are abstract illustrations. StudyGuider is a side project built for exams and studying while at school. The senior design dates remain as supplied until updated by the owner.
-
-## Validation
-
-```sh
-npm run lint
-npx tsc --noEmit
-npm run build
+```bash
+npm run lint && npm run build && npm start
 ```
 
-Browser checks use externally installed Playwright and Chrome without adding runtime dependencies:
+## Where things live
 
-```sh
-PLAYWRIGHT_MODULE=/absolute/path/to/playwright BASE_URL=http://127.0.0.1:3000 REVIEW_PASS=2 node scripts/verify-browser.mjs
-PLAYWRIGHT_MODULE=/absolute/path/to/playwright AXE_PATH=/absolute/path/to/axe.min.js BASE_URL=http://127.0.0.1:3000 node scripts/check-accessibility.mjs
+| Path | What |
+| --- | --- |
+| `src/data/site.ts` | Name, links, roles, measured results, skills |
+| `src/data/projects.ts` | Every project and its case-study content |
+| `src/components/hero.tsx`, `portrait-field.tsx` | The digit portrait (canvas) and hero |
+| `src/components/stories.tsx` | Tended and Push / Pull scroll stories |
+| `src/components/home-sections.tsx` | Statement, results, experience, archive, about, contact |
+| `src/app/projects/[slug]/page.tsx` | Case-study template |
+| `src/app/globals.css` | All styles and motion tokens |
+| `public/art/portrait-data.png` | Portrait as data: blue = luminance, green = matte |
+
+## Motion
+
+Scroll effects are CSS driven by one custom property per section (`--p`, written by `ScrollVar`; the hero writes `--s`). Pinned layouts apply only under `html.motion`, which is set when the visitor has not asked for reduced motion, so reduced-motion and no-JavaScript visitors get the finished, un-pinned page.
+
+## Verify
+
+`scripts/verify.mjs` checks overflow at six widths, console errors, axe (WCAG 2.2 AA), web vitals, keyboard and reduced-motion behaviour against a running build. It uses Playwright and axe from outside the project:
+
+```bash
+PLAYWRIGHT_MODULE=/abs/path/playwright AXE_MODULE=/abs/path/@axe-core/playwright BASE_URL=http://localhost:3000 node scripts/verify.mjs
 ```
 
-Set `CHROME_PATH` for a non-default Chrome installation. Screenshots and reports are saved under the Git-ignored `verification/` directory. Browser checks cover viewport overflow, all project routes, images, mobile menu and Escape focus, SVG controls, clipboard feedback, reduced motion, skip links, and content without JavaScript. The accessibility script checks all six pages at desktop and mobile widths.
+`scripts/shoot.mjs` and `scripts/sheet.sh` take screenshots and contact sheets into `.impeccable/review/`.
 
-Before deployment, optionally supply an actual résumé PDF and confirm the public deployment domain for canonical/social URLs. Confirm any changed project status or senior design end date before editing those facts.
+## Notes
+
+- Design system: `DESIGN.md`. Product context: `PRODUCT.md`. Image prompts for optional assets: `ASSET_PROMPTS.md`.
+- If the repo sits in an iCloud-synced folder, keep `node_modules` and `.next` as symlinks to `*.nosync` directories or the dev server stalls.

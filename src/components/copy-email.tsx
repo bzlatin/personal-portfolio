@@ -1,30 +1,30 @@
 "use client";
-import { useState } from "react";
+
+import { useRef, useState } from "react";
+import { site } from "@/data/site";
+
 export function CopyEmail() {
-  const [status, setStatus] = useState("Copy email");
-  async function copy() {
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const copy = async () => {
     try {
-      await navigator.clipboard.writeText("btzlatin@gmail.com");
-      setStatus("Email copied");
+      await navigator.clipboard.writeText(site.email);
+      setState("copied");
     } catch {
-      setStatus("Select the email to copy");
+      setState("failed");
     }
-  }
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setState("idle"), 2200);
+  };
   return (
-    <button className="copy-email" type="button" onClick={copy}>
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        aria-hidden="true"
-      >
-        <rect x="8" y="8" width="12" height="12" rx="2" />
-        <path d="M15 8V4H4v11h4" />
-      </svg>
-      <span aria-live="polite">{status}</span>
+    <button type="button" className="btn copy" data-state={state} onClick={copy}>
+      <span aria-live="polite">
+        {state === "copied"
+          ? "Copied"
+          : state === "failed"
+            ? "Copy failed, select the address"
+            : "Copy address"}
+      </span>
     </button>
   );
 }
